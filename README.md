@@ -2,6 +2,8 @@
 
 # llmOnHand
 
+llmOnHand is an independent adaptation of [Unsloth](https://github.com/unslothai/unsloth), based on [commit `58bf3f6`](https://github.com/unslothai/unsloth/commit/58bf3f6a0c40cce9e3a98914254377d75da7de1a). It builds on Unsloth Studio’s web and desktop clients and adds iOS and Android apps. See [credits, licenses and changes](THIRD_PARTY_NOTICES.md).
+
 Use a model running on your computer or connect to OpenAI, Anthropic Claude, Google Gemini and other providers. Start with the [iOS and Android app](mobile/README.md), the [web app](#quick-start), or the [desktop client](studio/src-tauri/README.md).
 
 | Client | Where inference runs | What you need |
@@ -14,7 +16,7 @@ This is a source release. It includes the native mobile projects' Expo configura
 
 ## Quick start
 
-Install Git, Python 3, [uv](https://docs.astral.sh/uv/) and Node.js 24.3 or later in the 24.x series with npm. Clone the repository using an account with access.
+Install Git, Python 3, [uv](https://docs.astral.sh/uv/) and Node.js 24.3 or later in the 24.x series with npm.
 
 ```sh
 git clone https://github.com/CarlZhou/llmOnHand.git
