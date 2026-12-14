@@ -1,0 +1,11 @@
+# Source installation for the Studio API, provider connectors and llama.cpp.
+-r studio.txt
+aiofiles>=24.1
+bcrypt>=4
+click>=8
+pillow>=11
+psutil>=6
+python-multipart>=0.0.20
+pyyaml>=6
+rich>=13
+transformers==5.5.4

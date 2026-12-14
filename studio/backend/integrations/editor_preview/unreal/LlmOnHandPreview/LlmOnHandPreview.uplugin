@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "llmOnHand Studio Live Preview",
+  "Description": "Local Level Editor viewport preview and camera navigation.",
+  "Category": "Editor",
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "LlmOnHandPreview", "Type": "Editor", "LoadingPhase": "PostEngineInit" }
+  ]
+}

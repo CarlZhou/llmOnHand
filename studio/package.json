@@ -1,0 +1,15 @@
+{
+  "name": "llmonhand-studio-tauri-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Native llmOnHand desktop client",
+  "license": "AGPL-3.0-only",
+  "devDependencies": {
+    "@tauri-apps/cli": "2.10.1"
+  },
+  "scripts": {
+    "desktop": "tauri dev",
+    "desktop:build": "tauri build",
+    "desktop:check": "node --test src-tauri/config.test.mjs"
+  }
+}

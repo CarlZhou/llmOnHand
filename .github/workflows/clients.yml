@@ -1,0 +1,74 @@
+name: Client checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clients-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: python3 scripts/setup.py --api-only --test
+      - name: Model discovery, account isolation and provider protocols
+        env:
+          HF_HUB_OFFLINE: "1"
+          LLMONHAND_DISABLE_MLX_AUTOREPAIR: "1"
+        run: |
+          .venv/bin/python -m pytest -q \
+            studio/backend/tests/test_mobile_models.py \
+            studio/backend/tests/test_new_cloud_providers.py \
+            studio/backend/tests/test_gemini_provider.py \
+            studio/backend/tests/test_account_provider_isolation.py \
+            studio/backend/tests/test_anthropic_messages.py \
+            studio/backend/tests/test_openai_catalog.py \
+            studio/backend/tests/test_custom_provider_api_type.py \
+            studio/backend/tests/test_browser_routes.py \
+            studio/backend/tests/test_model_defaults_aliases_resolve.py \
+            studio/backend/tests/test_model_defaults_glob_name.py \
+            studio/backend/tests/test_model_defaults_log_once.py \
+            studio/backend/tests/test_model_defaults_none_guard.py \
+            studio/backend/tests/test_zoo_compat.py
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --prefix studio/frontend
+      - run: npm run build --prefix studio/frontend
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+      - run: npm test --prefix studio/frontend
+      - run: npm run desktop:check --prefix studio
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bundle
